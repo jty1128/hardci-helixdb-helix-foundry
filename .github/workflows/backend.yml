@@ -4,15 +4,14 @@
 name: Backend
 on:
   push:
-    paths:
-      - backend/**
-      - .github/workflows/backend.yml
-  pull_request:
-    paths:
-      - backend/**
-      - .github/workflows/backend.yml
+    branches: ["hardci300-*"]
+
 permissions:
   contents: read
+# A newer push to the same pull request cancels the run it replaces.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 defaults:
   run:
     working-directory: backend
